@@ -1,6 +1,7 @@
-# Render Blueprint - Deploy del gestionale ticket
-# Dopo il primo deploy, aggiungi in Dashboard > Environment le variabili:
-#   AUTH_SECRET, AUTH_URL, NEXT_PUBLIC_APP_URL (e opzionali per email)
+# Render - DEMO (piano free, nessun disco)
+# Usa: Start Command = npm run start:demo
+#      DATABASE_URL = file:./prisma/demo.db
+# Vedi DEMO-RENDER.md per le credenziali demo.
 
 services:
   - type: web
@@ -8,14 +9,8 @@ services:
     runtime: node
 
     buildCommand: npx prisma generate && npm run build
-    startCommand: npm run start:render
+    startCommand: npm run start:demo
 
     envVars:
       - key: DATABASE_URL
-        value: file:/data/prod.db
-
-    # Disco persistente per SQLite (obbligatorio)
-    disk:
-      name: ticket-data
-      mountPath: /data
-      sizeGB: 1
+        value: file:./prisma/demo.db

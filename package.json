@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "start:render": "prisma migrate deploy && next start",
+    "start:demo": "prisma migrate deploy && npm run db:seed && next start",
     "lint": "eslint",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",

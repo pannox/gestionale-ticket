@@ -29,6 +29,30 @@ async function main() {
     });
   }
   console.log("Categorie create:", categories.join(", "));
+
+  // Sede demo (per login "Per sede" e per utente referente)
+  const sedeDemo = await prisma.location.upsert({
+    where: { emailReferente: "referente@demo.it" },
+    update: {},
+    create: {
+      nome: "Sede Demo",
+      emailReferente: "referente@demo.it",
+      nomeReferente: "Referente Demo",
+      telefono: "",
+    },
+  });
+  const hashSede = await bcrypt.hash("demo123", 10);
+  await prisma.user.upsert({
+    where: { email: "referente@demo.it" },
+    update: { passwordHash: hashSede },
+    create: {
+      email: "referente@demo.it",
+      passwordHash: hashSede,
+      role: "sede",
+      locationId: sedeDemo.id,
+    },
+  });
+  console.log("Sede demo creata: Sede Demo (referente@demo.it / demo123)");
 }
 
 main()
