@@ -1,0 +1,21 @@
+# Render Blueprint - Deploy del gestionale ticket
+# Dopo il primo deploy, aggiungi in Dashboard > Environment le variabili:
+#   AUTH_SECRET, AUTH_URL, NEXT_PUBLIC_APP_URL (e opzionali per email)
+
+services:
+  - type: web
+    name: gestionale-ticket
+    runtime: node
+
+    buildCommand: npx prisma generate && npm run build
+    startCommand: npm run start:render
+
+    envVars:
+      - key: DATABASE_URL
+        value: file:/data/prod.db
+
+    # Disco persistente per SQLite (obbligatorio)
+    disk:
+      name: ticket-data
+      mountPath: /data
+      sizeGB: 1

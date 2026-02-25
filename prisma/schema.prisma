@@ -1,0 +1,58 @@
+// Database locale SQLite - nessun server esterno
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  role         String    // "admin" | "sede"
+  locationId   String?
+  location     Location? @relation(fields: [locationId], references: [id], onDelete: SetNull)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Location {
+  id             String   @id @default(cuid())
+  nome           String
+  emailReferente String   @unique
+  telefono       String?
+  nomeReferente  String?
+  note           String?
+  credenziali    String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  users          User[]
+  tickets        Ticket[]
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  nome      String   @unique
+  createdAt DateTime @default(now())
+  tickets   Ticket[]
+}
+
+model Ticket {
+  id                   String   @id @default(cuid())
+  titolo               String
+  descrizione          String
+  priorita             String   // Bassa | Media | Alta | Critica
+  stato                String   // Aperto | Preso in carico | Attesa ricambi | Risolto
+  nomeDipendente       String
+  ubicazionePostazione String?
+  locationId           String
+  location             Location @relation(fields: [locationId], references: [id], onDelete: Cascade)
+  categoryId           String?
+  category             Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  commentiInterni      String?
+  creatoIl             DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
